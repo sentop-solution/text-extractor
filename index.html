@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentop Text Extractor Solution</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#3498db">
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-bar">
+            <h1>📄 Sentop Text Extractor Solution</h1>
+            <div class="header-controls">
+                <button id="install-btn" class="install-button hidden">Install App</button>
+                <label class="theme-switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+        <p>Select an image of a document to extract the text.</p>
+
+        <div class="uploader">
+            <label for="image-input" class="file-label">Choose an Image</label>
+            <input type="file" id="image-input" accept="image/*">
+        </div>
+
+        <div class="preview-container">
+            <div id="image-preview" class="image-preview">
+                <p class="preview-title">Original Image</p>
+                <img src="" alt="Original image preview" id="preview-img" class="hidden">
+            </div>
+            <div id="processed-image-preview" class="image-preview hidden">
+                <p class="preview-title">Processed Image</p>
+                <img src="" alt="Processed image preview" id="processed-preview-img">
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button id="extract-btn" disabled>
+                <span class="button-text">Extract Text</span>
+                <div class="spinner hidden"></div>
+            </button>
+            <button id="clear-btn" class="clear-button hidden">Clear</button>
+        </div>
+
+        <div id="progress" class="hidden" aria-live="polite">
+            <p id="status"></p>
+            <progress id="progress-bar" value="0" max="1"></progress>
+        </div>
+
+        <div id="result" class="hidden" aria-live="polite">
+            <h2>Extracted Text:</h2>
+            <textarea id="result-text" rows="10" readonly></textarea>
+            <div class="result-actions">
+                <button id="copy-btn" class="copy-button">Copy Text</button>
+                <button id="download-btn" class="download-button">Download .docx</button>
+                <button id="share-btn" class="share-button hidden">Share</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        &copy; <span id="copyright-year"></span> Sentop Solution Limited, United Kingdom. All rights reserved.
+    </footer>
+
+    <script src="https://unpkg.com/html-to-docx@1.8.0/dist/browser.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jimp@0.22.10/browser/lib/jimp.min.js"></script>
+    <script src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'></script>
+    <script src="app.js"></script>
+</body>
+</html>
